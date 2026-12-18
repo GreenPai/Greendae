@@ -74,4 +74,6 @@ public class DepartmentController {
         List<DepartmentDTO> departmentDTOS = departmentService.findAllDepartmentByName(college);
         return departmentDTOS;
     }
+
+
 }

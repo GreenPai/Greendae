@@ -2,6 +2,8 @@ package kr.co.greendae.controller.admin.lecture;
 
 import kr.co.greendae.dto.college.CollegeDTO;
 import kr.co.greendae.dto.department.DepartmentDTO;
+import kr.co.greendae.dto.department.PageLectureResponseDTO;
+import kr.co.greendae.dto.page.PageRequestDTO;
 import kr.co.greendae.dto.support.LectureDTO;
 import kr.co.greendae.service.admin.AdminService;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +39,6 @@ public class LectureController {
         return "/admin/register/lecture";
     }
 
-
     @PostMapping("/register")
     public String lecture(LectureDTO lectureDTO){
 
@@ -57,6 +58,28 @@ public class LectureController {
         adminService.CountUpLecture(departmentDTO);
 
         return "redirect:/admin/lecture/register";
+    }
+
+    // 수강 현황 리스트
+    @GetMapping("/list")
+    public String  lectureList(Model model, PageRequestDTO pageRequestDTO){
+
+        PageLectureResponseDTO pageResponseDTO = adminService.allLecture(pageRequestDTO);
+        model.addAttribute("pageResponseDTO",pageResponseDTO);
+
+        return "/admin/list/lecture";
+    }
+
+    // 수강 현황 검색
+    // 교육 운영 현황 리스트
+    @GetMapping("/search")
+    public String lectureSearch(PageRequestDTO pageRequestDTO, Model model){
+
+        // 서비스 호출
+        PageLectureResponseDTO pageResponseDTO = adminService.searchAllLecture(pageRequestDTO);
+        model.addAttribute("pageResponseDTO",pageResponseDTO);
+
+        return "/admin/list/lectureSearch";
     }
 
 

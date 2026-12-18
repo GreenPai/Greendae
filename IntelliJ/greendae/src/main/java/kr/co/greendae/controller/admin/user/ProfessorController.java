@@ -17,10 +17,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -96,6 +93,14 @@ public class ProfessorController {
         model.addAttribute("pageResponseDTO",pageResponseDTO);
 
         return "/admin/list/professorSearch";
+    }
+
+    // 학과를 선택하면 관련 교수를 출력
+    @ResponseBody
+    @GetMapping("/list")
+    public List<ProfessorDTO> professorList(@RequestParam("department") String department){
+        List<ProfessorDTO> professorDTOS = adminService.findAllProfessorByName(department);
+        return professorDTOS;
     }
 
 

@@ -37,14 +37,6 @@ public class AdminController {
         return "/admin/main";
     }
 
-    // 학과를 선택하면 관련 교수를 출력
-    @ResponseBody
-    @GetMapping("/professor/list")
-    public List<ProfessorDTO> professorList(@RequestParam("department") String department){
-        List<ProfessorDTO> professorDTOS = adminService.findAllProfessorByName(department);
-        return professorDTOS;
-    }
-
     /*
      * 목록
      * */
@@ -69,71 +61,5 @@ public class AdminController {
 
         return "/admin/list/professor";
     }
-
-    // 교육 운영 현황 리스트
-    @GetMapping("/operation/list")
-    public String  operation(Model model, PageRequestDTO pageRequestDTO){
-
-        PageLectureResponseDTO pageResponseDTO = adminService.allLecture(pageRequestDTO);
-        model.addAttribute("pageResponseDTO",pageResponseDTO);
-
-        return "/admin/list/operation";
-    }
-
-    // 교육 운영 검색
-    @GetMapping("/operation/search")
-    public String operationSearch(PageRequestDTO pageRequestDTO, Model model){
-
-        // 서비스 호출
-        PageLectureResponseDTO pageResponseDTO = adminService.searchAllLecture(pageRequestDTO);
-        model.addAttribute("pageResponseDTO",pageResponseDTO);
-
-        return "/admin/list/operationSearch";
-    }
-
-
-    // 수강 현황 리스트
-    @GetMapping("/lecture/list")
-    public String  lectureList(Model model, PageRequestDTO pageRequestDTO){
-
-        PageLectureResponseDTO pageResponseDTO = adminService.allLecture(pageRequestDTO);
-        model.addAttribute("pageResponseDTO",pageResponseDTO);
-
-        return "/admin/list/lecture";
-    }
-
-    // 수강 현황 검색
-    // 교육 운영 현황 리스트
-    @GetMapping("/lecture/search")
-    public String lectureSearch(PageRequestDTO pageRequestDTO, Model model){
-
-        // 서비스 호출
-        PageLectureResponseDTO pageResponseDTO = adminService.searchAllLecture(pageRequestDTO);
-        model.addAttribute("pageResponseDTO",pageResponseDTO);
-
-        return "/admin/list/lectureSearch";
-    }
-
-    // 수강 현황 리스트
-    @GetMapping("/register/list")
-    public String  register(Model model, PageRequestDTO pageRequestDTO){
-
-        PageRegisterResponseDTO pageResponseDTO = adminService.allRegister(pageRequestDTO);
-        model.addAttribute("pageResponseDTO",pageResponseDTO);
-
-        return "/admin/list/register";
-    }
-
-    @GetMapping("/register/search")
-    public String registerSearch(PageRequestDTO pageRequestDTO, Model model){
-
-        // 서비스 호출
-        PageRegisterResponseDTO pageResponseDTO = adminService.searchAllRegister(pageRequestDTO);
-        model.addAttribute("pageResponseDTO",pageResponseDTO);
-
-        return "/admin/list/registerSearch";
-    }
-
-
 
 }
