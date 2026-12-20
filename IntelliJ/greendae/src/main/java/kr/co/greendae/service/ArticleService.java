@@ -1,7 +1,5 @@
 package kr.co.greendae.service;
 
-
-
 import com.querydsl.core.Tuple;
 import kr.co.greendae.dto.community.ArticleDTO;
 import kr.co.greendae.dto.page.PageRequestDTO;

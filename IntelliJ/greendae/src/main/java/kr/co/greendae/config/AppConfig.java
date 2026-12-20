@@ -30,7 +30,7 @@ public class AppConfig {
     /**
      * AOP관련 빈
      */
-    // @Bean
+    @Bean
     public TimeTraceAop timeTraceAop(){
         return new TimeTraceAop();
     }

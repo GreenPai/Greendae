@@ -1,8 +1,6 @@
 package kr.co.greendae.service;
 
-import kr.co.greendae.dto.college.CollegeDTO;
 import kr.co.greendae.dto.department.DepartmentDTO;
-import kr.co.greendae.entity.college.College;
 import kr.co.greendae.entity.department.Department;
 import kr.co.greendae.repository.department.DepartmentRepository;
 import lombok.RequiredArgsConstructor;

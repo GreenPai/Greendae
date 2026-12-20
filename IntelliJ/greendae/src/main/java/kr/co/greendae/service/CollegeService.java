@@ -3,7 +3,6 @@ package kr.co.greendae.service;
 import kr.co.greendae.dto.college.CollegeDTO;
 import kr.co.greendae.entity.college.College;
 import kr.co.greendae.repository.department.CollegeRepository;
-import kr.co.greendae.repository.department.DepartmentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
