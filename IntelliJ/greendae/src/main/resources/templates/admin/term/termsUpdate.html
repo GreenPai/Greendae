@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그린대학교 학사관리시스템 교육윤영현황</title>
+    <link rel="stylesheet" href="/css/admin/admin.css">
+    <link rel="website icon" type="png" th:href="@{/images/favicon.png}">
+</head>
+<body>
+<div id="wrapper">
+    <!-- 헤더 시작작-->
+
+    <th:block th:include="/inc/admin/_header"/>
+    <!-- 헤더 끝-->
+    <!-- 메인 시작작-->
+    <main>
+
+        <section class="content">
+            <!-- 왼쪽 사이드바 -->
+            <th:block th:include="/inc/admin/sidebar"/>
+            <!-- 오른쪽 글 -->
+            <article class="main_content">
+                <div class="main_title">
+                    <p>약관 관리<span class="title_span">환경 설정</span> <span>약관 관리 > &nbsp; </span></p>
+                </div>
+                <div class="main_content_detail">
+                    <div class="Colleage_main">
+
+                        <!-- 대학정보입력-->
+                        <p class="Operations_title">
+                            <img src="/images/bullet-h4.png" alt="기호">
+                            약관 정보 입력
+                        </p>
+                        <div class="collage_div1">
+                            <form th:action="@{/admin/terms/update}" method="post" enctype="multipart/form-data">
+                                <table class="collage_info">
+                                    <tr>
+                                        <td>개인정보 처리방침 수정</td>
+                                        <td><input type="text" name="privacy" th:value=terms.privacy id="privacy"  class="ipt1" placeholder="개인정보 처리방침"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>이용약관 수정</td>
+                                        <td><input type="text" name="terms" th:value=terms.terms id="terms" class="ipt1" placeholder="이용약관"></td>
+                                    </tr>
+
+                                </table>
+                                <button type="submit" class="btn_b">수정</button>
+                            </form>
+                        </div>
+
+
+                        <!-- 대학정보입력 끝-->
+                        <!-- 학과 정보 입력-->
+
+                        <p class="Operations_title">
+                            <img src="/images/bullet-h4.png" alt="기호">
+                            학과 정보 입력
+                        </p>
+                        <form th:action="@{/admin/department/register}" method="post">
+                            <table class="department_info">
+                                <tr>
+                                    <td>학과번호</td>
+                                    <td> <span class="info_red_txt">숫자 자동 생성</span></td>
+                                    <td>단과대학</td>
+                                    <td>
+                                        <select name="collegeName">
+                                            <option th:each="college : ${collegeDTOS}" th:value="${college.name}">[[${college.name}]]</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>학과명</td>
+                                    <td> <input type="text" name="deptName" class="ipt1" placeholder="학과명 입력" required> </td>
+                                    <td>영문명</td>
+                                    <td>
+                                        <input type="text" name="deptEname" class="ipt1" placeholder="학과 공식 영문 이름" required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>학과연락처</td>
+                                    <td>
+                                        <input type="text" name="deptHp" class="ipt1" placeholder="학과 연락처 입력" required>
+                                    </td>
+                                    <td>학과 사무실</td>
+                                    <td>
+                                        <input type="text" name="deptOffice" class="ipt1" placeholder="인문관 3층 306호" required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>설립연도</td>
+                                    <td> <input type="date" name="date" style="float: left;" required></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+
+                            </table>
+                            <button type="submit" class="btn_b">등록</button>
+                        </form>
+
+
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <!-- 메인 끝-->
+    <!-- 푸터 시작작-->
+    <th:block th:include="/inc/admin/_footer"/>
+    <!-- 푸터 끝-->
+</div>
+</body>
+</html>
